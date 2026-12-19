@@ -64,7 +64,7 @@ const seedPosts=[
 {id:3,userId:3,caption:'Primeira vez postando. Sejam bons (ou não). Meu ângulo favorito é esse aqui 🙃',image:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1100&q=85',fires:56,comments:[{userId:2,text:'O ângulo tá trabalhando em hora extra.'}],created:Date.now()-21600000},
 {id:4,userId:1,caption:'Esse sorriso tá ótimo ou parece foto de crachá? Opinem com carinho (ou não).',image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85',fires:189,comments:[{userId:2,text:'Sorriso de quem sabe a senha do Wi-Fi.'}],created:Date.now()-28800000}
 ];
-let users=load('mf_users',seedUsers),posts=load('mf_posts',seedPosts),currentId=Number(localStorage.getItem('mf_current')||3),following=load('mf_following',[1,2]),likes=load('mf_likes',[]),sort='fire',page='home',authMode='login';
+let users=load('mf_users',seedUsers),posts=load('mf_posts',seedPosts),currentId=localStorage.getItem('mf_current')===null?3:(Number(localStorage.getItem('mf_current'))||null),following=load('mf_following',[1,2]),likes=load('mf_likes',[]),sort='fire',page='home',authMode='login';
 function load(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):structuredClone(f)}catch{return structuredClone(f)}}
 // Atualiza demos antigas sem apagar publicações ou contas já criadas neste navegador.
 users.forEach(u=>{const demo=seedUsers.find(x=>x.id===u.id);if(demo&&!u.avatarUrl)u.avatarUrl=demo.avatarUrl});
