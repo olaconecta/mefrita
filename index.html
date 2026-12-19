@@ -1,195 +1,207 @@
-
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MeFrita — Rede Social de Fritada</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeFrita</title>
 <style>
-:root {
---bg: #0d0d0f;
---surface: #16161a;
---surface-2: #1f1f26;
---border: #2a2a35;
---fg: #f0f0f5;
---muted: #888899;
---fire: #ff5722;
---fire-2: #ff9800;
---accent: linear-gradient(135deg, var(--fire), var(--fire-2));
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-font-family: 'Space Grotesk', sans-serif;
-background: var(--bg);
-color: var(--fg);
-line-height: 1.5;
-}
-.container { max-width: 680px; margin: 0 auto; padding: 0 16px; }
-header {
-position: sticky; top: 0; z-index: 100;
-background: rgba(13,13,15,0.95);
-backdrop-filter: blur(10px);
-border-bottom: 1px solid var(--border);
-padding: 12px 0;
-}
-.nav { display: flex; justify-content: space-between; align-items: center; }
-.logo {
-font-family: 'Archivo', sans-serif;
-font-size: 28px;
-font-weight: 900;
-background: var(--accent);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-background-clip: text;
-}
-.nav-links { display: flex; gap: 20px; }
-.nav-links a {
-color: var(--muted);
-text-decoration: none;
-font-weight: 500;
-transition: color 0.2s;
-}
-.nav-links a:hover, .nav-links a.active { color: var(--fire); }
-.btn {
-background: var(--accent);
-border: none;
-color: white;
-padding: 10px 20px;
-border-radius: 8px;
-font-weight: 700;
-cursor: pointer;
-transition: transform 0.1s;
-}
-.btn:active { transform: scale(0.98); }
-.btn-outline {
-background: transparent;
-border: 1px solid var(--border);
-color: var(--fg);
-}
-main { padding: 24px 0 80px; }
-.card {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 16px;
-margin-bottom: 16px;
-}
-.post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.avatar {
-width: 48px; height: 48px;
-border-radius: 50%;
-background: var(--surface-2);
-display: flex; align-items: center; justify-content: center;
-font-weight: 700; color: var(--fire);
-}
-.username { font-weight: 700; }
-.handle { color: var(--muted); font-size: 13px; }
-.post-image {
-width: 100%;
-aspect-ratio: 4/5;
-background: var(--surface-2);
-border-radius: 8px;
-margin: 12px 0;
-display: flex;
-align-items: center;
-justify-content: center;
-color: var(--muted);
-}
-.post-actions {
-display: flex; gap: 20px;
-margin-top: 12px;
-padding-top: 12px;
-border-top: 1px solid var(--border);
-}
-.action {
-display: flex; align-items: center; gap: 6px;
-color: var(--muted);
-cursor: pointer;
-transition: color 0.2s;
-}
-.action:hover { color: var(--fire); }
-.action svg { width: 20px; height: 20px; }
-.fire-icon { fill: var(--fire); }
-.horn-icon { fill: var(--muted); }
-.page { display: none; }
-.page.active { display: block; }
-.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-.tab {
-padding: 8px 16px;
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: 20px;
-color: var(--muted);
-cursor: pointer;
-transition: all 0.2s;
-}
-.tab.active {
-background: var(--fire);
-color: white;
-border-color: var(--fire);
-}
-.form-group { margin-bottom: 16px; }
-.form-group label { display: block; margin-bottom: 6px; color: var(--muted); }
-.form-group input, .form-group textarea {
-width: 100%;
-padding: 12px;
-background: var(--surface-2);
-border: 1px solid var(--border);
-border-radius: 8px;
-color: var(--fg);
-font-family: inherit;
-}
-.form-group textarea { min-height: 100px; resize: vertical; }
-.terms { font-size: 13px; color: var(--muted); margin-top: 12px; }
-.profile-header {
-text-align: center;
-padding: 32px 16px;
-background: var(--surface);
-border-radius: 12px;
-margin-bottom: 16px;
-}
-.profile-avatar {
-width: 96px; height: 96px;
-border-radius: 50%;
-background: var(--accent);
-margin: 0 auto 16px;
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 36px;
-font-weight: 900;
-color: white;
-}
-.profile-name { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
-.profile-handle { color: var(--muted); margin-bottom: 16px; }
-.profile-stats { display: flex; justify-content: center; gap: 32px; }
-.stat { text-align: center; }
-.stat-value { font-size: 20px; font-weight: 700; color: var(--fire); }
-.stat-label { font-size: 13px; color: var(--muted); }
-.hidden { display: none; }
+:root{--bg:#0d0d0f;--s:#16161a;--s2:#1f1f26;--b:#2a2a35;--fg:#f0f0f5;--m:#888899;--f:#ff5722;--f2:#ff9800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{position:sticky;top:0;background:rgba(13,13,15,.95);border-bottom:1px solid var(--b);z-index:10}
+.nav{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px 16px}
+.logo{font-weight:900;font-size:22px;color:var(--f)}
+nav button{background:none;border:none;color:var(--m);cursor:pointer;font-weight:600;margin-left:14px}
+nav button.on{color:var(--fg)}
+.spacer{flex:1}
+input,textarea,button{font:inherit}
+input,textarea{background:var(--s2);border:1px solid var(--b);color:var(--fg);border-radius:8px;padding:10px;width:100%;margin-bottom:10px}
+textarea{min-height:80px;resize:vertical}
+.btn{background:linear-gradient(135deg,var(--f),var(--f2));border:none;color:#fff;font-weight:700;border-radius:8px;padding:10px 16px;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--b);color:var(--fg)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 80px}
+.page{display:none}
+.page.on{display:block}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{background:var(--s);border:1px solid var(--b);color:var(--m);border-radius:20px;padding:8px 14px;cursor:pointer}
+.tabs button.on{background:var(--f);color:#fff;border-color:var(--f)}
+.card{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:16px;margin-bottom:14px}
+.ph{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--f)}
+img.photo{width:100%;max-height:420px;object-fit:cover;border-radius:10px;display:block;margin-bottom:10px}
+.row{display:flex;gap:18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--b)}
+.act{display:flex;gap:6px;color:var(--m);cursor:pointer;background:none;border:none;font:inherit}
+.act:hover{color:var(--f)}
+.muted{color:var(--m);font-size:13px}
+.terms{font-size:13px;color:var(--m);margin-top:14px;line-height:1.5}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.on{display:flex}
+.modal .box{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:20px;width:100%;max-width:420px}
 </style>
 </head>
 <body>
 <header>
-
-
-🔥 MeFrita
-
-<nav class="nav-links">
-Home [blocked]
-Seguindo [blocked]
-Perfil [blocked]
+<div class="nav">
+<div class="logo">🔥 MeFrita</div>
+<nav id="mainnav">
+<button data-p="home" class="on">Início</button>
+<button data-p="following">Seguindo</button>
+<button data-p="profile">Perfil</button>
 </nav>
-<button class="btn btn-outline" id="authBtn">Entrar</button>
-
+<div class="spacer"></div>
+<button class="btn ghost" id="authBtn">Entrar</button>
+</div>
 </header>
-<main class="container">
+<main id="app">
+<section id="home" class="page on">
+<div class="tabs" id="tabs">
+<button data-f="fire" class="on">🔥 Pegando fogo</button>
+<button data-f="new">🆕 Novos</button>
+<button data-f="controversial">💬 Polêmicos</button>
+</div>
+<div id="feed"></div>
+</section>
+<section id="following" class="page"><div id="ffeed"></div></section>
+<section id="profile" class="page"><div id="pfeed"></div></section>
+<section id="auth" class="page">
+<div class="card">
+<h2 style="margin-bottom:14px" id="authTitle">Entrar no MeFrita</h2>
+<input id="aName" placeholder="Nome (só no cadastro)" style="display:none">
+<input id="aHandle" placeholder="@handle">
+<button class="btn" id="authSubmit" style="width:100%">Entrar</button>
+<p class="terms">⚠️ Site de brincadeiras e provocação entre pessoas pra estimular piadas e bom humor. Ao usar, você concorda em ser fritado e em fritar outros de forma respeitosa. Sem ódio, sem bullying — só zoeira consentida.</p>
+</div>
+</section>
+<div class="modal" id="mpost">
+<div class="box">
+<h3 style="margin-bottom:12px">Nova fritada</h3>
+<input id="nImg" placeholder="URL da foto (opcional)">
+<textarea id="nCap" placeholder="Legenda..."></textarea>
+<div style="display:flex;gap:8px">
+<button class="btn" id="nPub" style="flex:1">Publicar</button>
+<button class="btn ghost" id="nCancel" style="flex:1">Cancelar</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+const USERS=[
+{id:1,name:'Tati',handle:'@tati',init:'T'},
+{id:2,name:'Marina',handle:'@marina',init:'M'},
+{id:3,name:'Eduardo',handle:'@eduardo',init:'E'}
+];
+const POSTS=[
+{id:1,u:1,img:'',cap:'Meu cabelo novo depois da quarentena... me fritem',fire:234,horn:45,t:'2h'},
+{id:2,u:2,img:'',cap:'Comprei essa roupa achando que tava na moda. Tava?',fire:847,horn:128,t:'4h'},
+{id:3,u:3,img:'',cap:'Primeira vez postando. Sejam bons (ou não) 🙃',fire:56,horn:12,t:'6h'},
+{id:4,u:1,img:'',cap:'Esse sorriso tá ótimo ou eu tô exagerando?',fire:189,horn:31,t:'8h'}
+];
+let me=USERS[2];
+const following=new Set([1,2]);
+const liked=new Set();
+const comments={};
+let filter='fire', authMode='login';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const user=u=>USERS.find(x=>x.id===u)||me;
+const fc=p=>p.fire+(liked.has(p.id)?1:0);
 
+function card(p){
+const u=user(p.u);
+const cmts=(comments[p.id]||[]).map(c=>`<div class="muted" style="margin-top:6px">${esc(c)}</div>`).join('');
+return `<div class="card">
+<div class="ph"><div class="avatar">${esc(u.init)}</div>
+<div><b>${esc(u.name)}</b><br><span class="muted">${esc(u.handle)} · ${p.t}</span></div></div>
+${p.img?`<img class="photo" src="${esc(p.img)}" alt="">`:''}
+<div>${esc(p.cap)}</div>
+<div class="row">
+<button class="act" onclick="like(${p.id})">🔥 ${fc(p)}${liked.has(p.id)?' ✓':''}</button>
+<button class="act" onclick="openCmt(${p.id})">🪣 ${p.horn}</button>
+</div>
+<div>${cmts}</div>
+</div>`;
+}
 
+function render(){
+let list;
+if(filter==='fire') list=[...POSTS].sort((a,b)=>fc(b)-fc(a));
+else if(filter==='new') list=[...POSTS].sort((a,b)=>b.id-a.id);
+else list=[...POSTS].sort((a,b)=>b.horn-a.horn);
+$('feed').innerHTML=list.map(card).join('');
+$('ffeed').innerHTML=POSTS.filter(p=>following.has(p.u)).sort((a,b)=>fc(b)-fc(a)).map(card).join('');
+$('pfeed').innerHTML=POSTS.filter(p=>p.u===me.id).map(card).join('');
+}
 
+function like(id){
+if(liked.has(id)){liked.delete(id);const p=POSTS.find(x=>x.id===id);p.fire--;}
+else{liked.add(id);const p=POSTS.find(x=>x.id===id);p.fire++;}
+render();
+}
 
-<button class="tab active" data-filter="hot">🔥 Pegando Fogo</button>
-<button class="tab" data-filter="new">🆕 Novos</button>
-<button class="tab" data-filter="controversial">💬 Polêmicos</button>
+function openCmt(id){
+const v=prompt('Comentário:');
+if(v===null||!v.trim())return;
+comments[id]=comments[id]||[]; comments[id].push(v.trim());
+const p=POSTS.find(x=>x.id===id); p.horn++;
+render();
+}
+
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('[data-p]').forEach(x=>x.classList.remove('on'));
+b.classList.add('on');
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+$(b.dataset.p).classList.add('on');
+});
+
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('on'));
+b.classList.add('on');
+filter=b.dataset.f; render();
+});
+
+$('authBtn').onclick=()=>{
+if(me){me=null;$('authBtn').textContent='Entrar';render();return;}
+$('authBtn').textContent='';
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+$('auth').classList.add('on');
+};
+
+function doAuth(){
+const name=$('aName').value.trim(),handle=$('aHandle').value.trim();
+if(!handle){alert('Preencha o @handle');return}
+const h=handle.startsWith('@')?handle:'@'+handle;
+if(authMode==='reg'){
+const id=Math.max(...USERS.map(u=>u.id))+1;
+const u={id,name:name||h.replace('@',''),handle:h,init:(name||h)[0].toUpperCase()};
+USERS.push(u); me=u; following.clear();
+}else{
+const u=USERS.find(x=>x.handle===h)||{id:99,name:h.replace('@',''),handle:h,init:'C'};
+me=u;
+}
+$('aName').style.display='none';
+$('authTitle').textContent='Entrar no MeFrita';
+$('authSubmit').textContent='Entrar';
+$('authBtn').textContent='Sair';
+render();
+}
+
+$('authSubmit').onclick=()=>{
+if($('authTitle').textContent.includes('Cadastrar')){
+$('aName').style.display='';
+$('authTitle').textContent='Cadastrar no MeFrita';
+$('authSubmit').textContent='Cadastrar';
+}else doAuth();
+};
+
+$('nPub').onclick=()=>{
+const cap=$('nCap').value.trim(); if(!cap){alert('Escreve alguma coisa');return}
+POSTS.unshift({id:Math.max(...POSTS.map(p=>p.id))+1,u:me.id,img:$('nImg').value.trim(),cap,fire:0,horn:0,t:'agora'});
+$('nCap').value='';$('nImg').value='';$('mpost').classList.remove('on');
+render();
+};
+$('nCancel').onclick=()=>$('mpost').classList.remove('on');
+
+render();
+</script>
+</body>
+</html>
