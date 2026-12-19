@@ -36,7 +36,7 @@
 <aside class="side rightside">
 <div class="sidebox rightbox"><h3>🏆 No calor do momento</h3><div id="trending"></div></div>
 <div class="sidebox rightbox"><h3>👀 Gente pra seguir</h3><div id="suggestions"></div></div>
-<div class="sidebox footer">Ao participar, você concorda com a zoeira consentida. Respeito não é opcional. Denuncie conteúdo que passe do limite.</div>
+<div class="sidebox footer">Ao participar, você concorda com a zoeira consentida. Respeito não é opcional. Denuncie conteúdo que passe do limite.<p><button class="plain tiny" onclick="openModal('termsModal')">📜 Ler termos completos</button></p></div>
 </aside>
 </div>
 <nav class="mobilebar"><button data-page="home"><span>🔥</span>Geral</button><button data-page="following"><span>👥</span>Anti-amigos</button><button data-page="profile"><span>😎</span>Perfil</button></nav>
@@ -80,7 +80,7 @@ function toggleFire(id){if(!me()){openAuth();return}likes=liked(id)?likes.filter
 function addComment(e,id){e.preventDefault();if(!me()){openAuth();return}const input=$('comment-'+id),txt=input.value.trim();if(!txt)return;const p=posts.find(x=>x.id===id);p.comments.push({userId:currentId,text:txt});save();render()}
 function focusComment(id){const el=$('comment-'+id);if(el)el.focus()}
 function toggleFollow(id){if(!me()){openAuth();return}following=following.includes(id)?following.filter(x=>x!==id):[...following,id];save();render()}
-function viewProfile(id){if(id===currentId){setPage('profile');return}const u=byId(id),mine=posts.filter(p=>p.userId===id);$('profileContent').innerHTML=`<div class="card profilehead"><div class="profiletop">${avatarMarkup(u,'big')}<div><h1 style="margin:0">${esc(u.name)}</h1><div class="muted">${esc(u.handle)}</div><p class="muted">${esc(u.bio||'')}</p></div></div><div class="profileactions"><button class="btn" onclick="toggleFollow(${id})">${following.includes(id)?'Deixar de seguir':'Seguir'}</button></div></div><h2 style="font-size:18px;margin:14px 0">Fritadas de ${esc(u.name)}</h2>${mine.map(postCard).join('')||'<div class="card empty">Ainda sem publicações.</div>'}`;setPage('profile')}
+function viewProfile(id){if(id===currentId){setPage('profile');return}const u=byId(id),mine=posts.filter(p=>p.userId===id);$('profileContent').innerHTML=`<div class="card profilehead"><div class="profiletop">${avatarMarkup(u,'big')}<div><h1 style="margin:0">${esc(u.name)}</h1><div class="muted">${esc(u.handle)}</div><p class="muted">${esc(u.bio||'')}</p></div></div><div class="profileactions"><button class="btn" onclick="toggleFollow(${id})">${following.includes(id)?'Deixar de seguir':'Seguir'}</button></div></div><h2 style="font-size:18px;margin:14px 0">Fritadas de ${esc(u.name)}</h2>${mine.map(postCard).join('')||'<div class="card empty">Ainda sem publicações.</div>'}`;page='profile';['homePage','followingPage','profilePage'].forEach((id,i)=>$(id).classList.toggle('hidden',['home','following','profile'][i]!=='profile'));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page==='profile'))}
 function reportPost(id){alert('Obrigado pelo aviso. Na versão de demonstração, a denúncia não é enviada a uma equipe.')}
 function openPost(){if(!me()){openAuth();return}openModal('postModal')}
 function openAuth(){authMode='login';$('loginTab').classList.add('active');$('registerTab').classList.remove('active');$('loginFields').classList.remove('hidden');$('registerFields').classList.add('hidden');$('authTitle').textContent='Entrar no MeFrita';$('authSubmit').textContent='Entrar';openModal('authModal')}
