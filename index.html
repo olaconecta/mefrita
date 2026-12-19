@@ -1,207 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MeFrita</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>MeFrita — sua aparência, nosso assunto</title>
 <style>
-:root{--bg:#0d0d0f;--s:#16161a;--s2:#1f1f26;--b:#2a2a35;--fg:#f0f0f5;--m:#888899;--f:#ff5722;--f2:#ff9800}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
-header{position:sticky;top:0;background:rgba(13,13,15,.95);border-bottom:1px solid var(--b);z-index:10}
-.nav{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px 16px}
-.logo{font-weight:900;font-size:22px;color:var(--f)}
-nav button{background:none;border:none;color:var(--m);cursor:pointer;font-weight:600;margin-left:14px}
-nav button.on{color:var(--fg)}
-.spacer{flex:1}
-input,textarea,button{font:inherit}
-input,textarea{background:var(--s2);border:1px solid var(--b);color:var(--fg);border-radius:8px;padding:10px;width:100%;margin-bottom:10px}
-textarea{min-height:80px;resize:vertical}
-.btn{background:linear-gradient(135deg,var(--f),var(--f2));border:none;color:#fff;font-weight:700;border-radius:8px;padding:10px 16px;cursor:pointer}
-.btn.ghost{background:transparent;border:1px solid var(--b);color:var(--fg)}
-main{max-width:720px;margin:0 auto;padding:20px 16px 80px}
-.page{display:none}
-.page.on{display:block}
-.tabs{display:flex;gap:8px;margin-bottom:16px}
-.tabs button{background:var(--s);border:1px solid var(--b);color:var(--m);border-radius:20px;padding:8px 14px;cursor:pointer}
-.tabs button.on{background:var(--f);color:#fff;border-color:var(--f)}
-.card{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:16px;margin-bottom:14px}
-.ph{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--f)}
-img.photo{width:100%;max-height:420px;object-fit:cover;border-radius:10px;display:block;margin-bottom:10px}
-.row{display:flex;gap:18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--b)}
-.act{display:flex;gap:6px;color:var(--m);cursor:pointer;background:none;border:none;font:inherit}
-.act:hover{color:var(--f)}
-.muted{color:var(--m);font-size:13px}
-.terms{font-size:13px;color:var(--m);margin-top:14px;line-height:1.5}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
-.modal.on{display:flex}
-.modal .box{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:20px;width:100%;max-width:420px}
+:root{color-scheme:dark;--bg:#101014;--panel:#19191f;--panel2:#22222b;--line:#30303a;--txt:#f4f2f5;--muted:#a3a0ad;--hot:#ff572d;--gold:#ffad32;--green:#73d6a1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:10;background:#101014ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:20px}.brand{font-weight:950;font-size:24px;letter-spacing:-1px;color:var(--hot);white-space:nowrap}.navlinks{display:flex;gap:6px;flex:1}.navlinks button,.plain{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:10px;font-weight:700}.navlinks button.active,.navlinks button:hover,.plain:hover{background:var(--panel2);color:var(--txt)}.right{display:flex;gap:8px;align-items:center}.wrap{max-width:1120px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:220px minmax(0,640px) 220px;gap:22px}.side{position:sticky;top:82px;align-self:start}.sidebox,.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px}.sidebox{padding:16px;margin-bottom:14px}.sidebox button{display:block;width:100%;text-align:left;margin:4px 0}.muted{color:var(--muted)}.tiny{font-size:12px}.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:800;color:white;background:linear-gradient(120deg,var(--hot),var(--gold))}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}.btn:disabled{opacity:.5;cursor:not-allowed}.main{min-width:0}.headline{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.headline h1{font-size:23px;margin:0;letter-spacing:-.7px}.tabs{display:flex;gap:8px;margin-bottom:14px;overflow:auto}.tabs button{white-space:nowrap;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--muted);padding:8px 13px}.tabs button.active{background:#4a241d;border-color:#87402b;color:#ffd5c7}.composer{padding:14px;margin-bottom:14px;display:flex;gap:12px;align-items:center}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#653225,#d45b2c);font-weight:900}.avatar.big{width:76px;height:76px;font-size:25px}.composer button{flex:1;text-align:left;background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:11px 16px}.post{padding:17px;margin-bottom:14px}.posthead{display:flex;align-items:center;gap:11px;margin-bottom:12px}.posthead .who{flex:1;min-width:0}.who button{padding:0;background:none;border:0;color:var(--txt);font-weight:800}.posttext{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px}.postimg{width:100%;max-height:520px;object-fit:cover;border-radius:12px;background:var(--panel2)}.actions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.actions button{background:none;border:0;color:var(--muted);padding:6px 10px;border-radius:9px}.actions button:hover,.actions button.liked{color:#ff754e;background:#35201d}.comments{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.comment{font-size:13px;padding:5px 0;overflow-wrap:anywhere}.comment strong{color:#ffc09e}.commentform{display:flex;gap:7px;margin-top:9px}.commentform input,.field{min-width:0;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px}.commentform input{flex:1}.profilehead{padding:22px;margin-bottom:14px}.profiletop{display:flex;align-items:center;gap:15px}.stats{display:flex;gap:22px;margin-top:17px}.stat b{display:block;font-size:19px}.stat span{font-size:12px;color:var(--muted)}.profileactions{display:flex;gap:8px;margin-top:16px}.empty{padding:35px;text-align:center;color:var(--muted)}.rightbox{padding:16px;margin-bottom:14px}.rightbox h3{margin:0 0 10px}.person{display:flex;align-items:center;gap:9px;padding:8px 0}.person .avatar{width:34px;height:34px}.person .grow{flex:1;min-width:0}.person button{border:0;background:none;color:var(--hot);font-weight:800}.modal{display:none;position:fixed;inset:0;z-index:30;background:#000b;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(100%,520px);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.dialog h2{margin:0 0 15px}.field{display:block;margin:8px 0 12px}.field:focus{outline:2px solid #a94b31}.fieldarea{min-height:100px;resize:vertical}.row{display:flex;gap:9px}.row>*{flex:1}.checkline{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);margin:10px 0}.hidden{display:none!important}.notice{background:#30231d;border:1px solid #65402b;padding:12px;border-radius:11px;color:#ffd5b9;font-size:13px;margin:12px 0}.footer{font-size:12px;color:var(--muted);line-height:1.6}.tag{font-size:11px;color:var(--green);border:1px solid #345847;border-radius:99px;padding:3px 8px}.mobilebar{display:none}
+@media(max-width:900px){.wrap{grid-template-columns:190px minmax(0,640px)}.rightside{display:none}}
+@media(max-width:650px){.nav{padding:10px 12px;gap:8px;flex-wrap:wrap}.brand{font-size:21px}.navlinks{order:3;flex-basis:100%;justify-content:space-between}.navlinks button{flex:1;padding:8px 4px;font-size:13px}.right{margin-left:auto}.wrap{display:block;padding:0 12px;margin:16px auto}.leftside{display:none}.headline h1{font-size:20px}.post{padding:14px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#15151af5;border-top:1px solid var(--line);z-index:9;justify-content:space-around;padding:8px}.mobilebar button{background:none;border:0;color:var(--muted);font-size:12px}.mobilebar button span{display:block;font-size:19px}}
 </style>
 </head>
 <body>
-<header>
-<div class="nav">
-<div class="logo">🔥 MeFrita</div>
-<nav id="mainnav">
-<button data-p="home" class="on">Início</button>
-<button data-p="following">Seguindo</button>
-<button data-p="profile">Perfil</button>
-</nav>
-<div class="spacer"></div>
-<button class="btn ghost" id="authBtn">Entrar</button>
-</div>
-</header>
-<main id="app">
-<section id="home" class="page on">
-<div class="tabs" id="tabs">
-<button data-f="fire" class="on">🔥 Pegando fogo</button>
-<button data-f="new">🆕 Novos</button>
-<button data-f="controversial">💬 Polêmicos</button>
-</div>
+<header class="top"><div class="nav">
+<div class="brand">🔥 MeFrita</div>
+<nav class="navlinks"><button data-page="home" class="active">🔥 Geral</button><button data-page="following">👥 Anti-amigos</button><button data-page="profile">😎 Perfil</button></nav>
+<div class="right"><button class="btn" id="newPostBtn">+ Fritar</button><button class="btn secondary" id="authBtn">Entrar</button></div>
+</div></header>
+<div class="wrap">
+<aside class="side leftside">
+<div class="sidebox"><div style="font-weight:900;font-size:18px;margin-bottom:8px">Seu ponto de encontro.</div><div class="muted tiny">Aqui a autoestima entra por sua conta e o bom humor é obrigatório.</div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+<button class="plain" data-page="home">🔥 Pegando fogo</button><button class="plain" data-page="following">👥 Seus anti-amigos</button><button class="plain" data-page="profile">👤 Seu perfil</button></div>
+<div class="sidebox footer">MeFrita é uma comunidade de humor e autozoeira consentida. Publique apenas fotos suas ou imagens que você tem autorização para compartilhar.</div>
+</aside>
+<main class="main" id="main">
+<section id="homePage">
+<div class="headline"><h1>O que tá pegando fogo hoje?</h1><span class="tag">AO VIVO • DEMO</span></div>
+<div class="tabs" id="sortTabs"><button data-sort="fire" class="active">🔥 Mais fritadas</button><button data-sort="comments">📣 Mais cornetadas</button><button data-sort="new">🆕 Recentes</button></div>
+<div class="card composer" id="composer"><div class="avatar" id="composerAvatar">?</div><button id="composerOpen">Qual é a boa? Manda sua foto pra fritar…</button></div>
 <div id="feed"></div>
 </section>
-<section id="following" class="page"><div id="ffeed"></div></section>
-<section id="profile" class="page"><div id="pfeed"></div></section>
-<section id="auth" class="page">
-<div class="card">
-<h2 style="margin-bottom:14px" id="authTitle">Entrar no MeFrita</h2>
-<input id="aName" placeholder="Nome (só no cadastro)" style="display:none">
-<input id="aHandle" placeholder="@handle">
-<button class="btn" id="authSubmit" style="width:100%">Entrar</button>
-<p class="terms">⚠️ Site de brincadeiras e provocação entre pessoas pra estimular piadas e bom humor. Ao usar, você concorda em ser fritado e em fritar outros de forma respeitosa. Sem ódio, sem bullying — só zoeira consentida.</p>
-</div>
-</section>
-<div class="modal" id="mpost">
-<div class="box">
-<h3 style="margin-bottom:12px">Nova fritada</h3>
-<input id="nImg" placeholder="URL da foto (opcional)">
-<textarea id="nCap" placeholder="Legenda..."></textarea>
-<div style="display:flex;gap:8px">
-<button class="btn" id="nPub" style="flex:1">Publicar</button>
-<button class="btn ghost" id="nCancel" style="flex:1">Cancelar</button>
-</div>
-</div>
-</div>
+<section id="followingPage" class="hidden"><div class="headline"><h1>Anti-amigos</h1><span class="muted tiny">O que anda acontecendo com quem você segue</span></div><div id="followingFeed"></div></section>
+<section id="profilePage" class="hidden"><div id="profileContent"></div></section>
 </main>
-<script>
-const USERS=[
-{id:1,name:'Tati',handle:'@tati',init:'T'},
-{id:2,name:'Marina',handle:'@marina',init:'M'},
-{id:3,name:'Eduardo',handle:'@eduardo',init:'E'}
-];
-const POSTS=[
-{id:1,u:1,img:'',cap:'Meu cabelo novo depois da quarentena... me fritem',fire:234,horn:45,t:'2h'},
-{id:2,u:2,img:'',cap:'Comprei essa roupa achando que tava na moda. Tava?',fire:847,horn:128,t:'4h'},
-{id:3,u:3,img:'',cap:'Primeira vez postando. Sejam bons (ou não) 🙃',fire:56,horn:12,t:'6h'},
-{id:4,u:1,img:'',cap:'Esse sorriso tá ótimo ou eu tô exagerando?',fire:189,horn:31,t:'8h'}
-];
-let me=USERS[2];
-const following=new Set([1,2]);
-const liked=new Set();
-const comments={};
-let filter='fire', authMode='login';
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const user=u=>USERS.find(x=>x.id===u)||me;
-const fc=p=>p.fire+(liked.has(p.id)?1:0);
-
-function card(p){
-const u=user(p.u);
-const cmts=(comments[p.id]||[]).map(c=>`<div class="muted" style="margin-top:6px">${esc(c)}</div>`).join('');
-return `<div class="card">
-<div class="ph"><div class="avatar">${esc(u.init)}</div>
-<div><b>${esc(u.name)}</b><br><span class="muted">${esc(u.handle)} · ${p.t}</span></div></div>
-${p.img?`<img class="photo" src="${esc(p.img)}" alt="">`:''}
-<div>${esc(p.cap)}</div>
-<div class="row">
-<button class="act" onclick="like(${p.id})">🔥 ${fc(p)}${liked.has(p.id)?' ✓':''}</button>
-<button class="act" onclick="openCmt(${p.id})">🪣 ${p.horn}</button>
+<aside class="side rightside">
+<div class="sidebox rightbox"><h3>🏆 No calor do momento</h3><div id="trending"></div></div>
+<div class="sidebox rightbox"><h3>👀 Gente pra seguir</h3><div id="suggestions"></div></div>
+<div class="sidebox footer">Ao participar, você concorda com a zoeira consentida. Respeito não é opcional. Denuncie conteúdo que passe do limite.</div>
+</aside>
 </div>
-<div>${cmts}</div>
-</div>`;
-}
+<nav class="mobilebar"><button data-page="home"><span>🔥</span>Geral</button><button data-page="following"><span>👥</span>Anti-amigos</button><button data-page="profile"><span>😎</span>Perfil</button></nav>
 
-function render(){
-let list;
-if(filter==='fire') list=[...POSTS].sort((a,b)=>fc(b)-fc(a));
-else if(filter==='new') list=[...POSTS].sort((a,b)=>b.id-a.id);
-else list=[...POSTS].sort((a,b)=>b.horn-a.horn);
-$('feed').innerHTML=list.map(card).join('');
-$('ffeed').innerHTML=POSTS.filter(p=>following.has(p.u)).sort((a,b)=>fc(b)-fc(a)).map(card).join('');
-$('pfeed').innerHTML=POSTS.filter(p=>p.u===me.id).map(card).join('');
-}
-
-function like(id){
-if(liked.has(id)){liked.delete(id);const p=POSTS.find(x=>x.id===id);p.fire--;}
-else{liked.add(id);const p=POSTS.find(x=>x.id===id);p.fire++;}
-render();
-}
-
-function openCmt(id){
-const v=prompt('Comentário:');
-if(v===null||!v.trim())return;
-comments[id]=comments[id]||[]; comments[id].push(v.trim());
-const p=POSTS.find(x=>x.id===id); p.horn++;
-render();
-}
-
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('[data-p]').forEach(x=>x.classList.remove('on'));
-b.classList.add('on');
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
-$(b.dataset.p).classList.add('on');
-});
-
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('on'));
-b.classList.add('on');
-filter=b.dataset.f; render();
-});
-
-$('authBtn').onclick=()=>{
-if(me){me=null;$('authBtn').textContent='Entrar';render();return;}
-$('authBtn').textContent='';
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
-$('auth').classList.add('on');
-};
-
-function doAuth(){
-const name=$('aName').value.trim(),handle=$('aHandle').value.trim();
-if(!handle){alert('Preencha o @handle');return}
-const h=handle.startsWith('@')?handle:'@'+handle;
-if(authMode==='reg'){
-const id=Math.max(...USERS.map(u=>u.id))+1;
-const u={id,name:name||h.replace('@',''),handle:h,init:(name||h)[0].toUpperCase()};
-USERS.push(u); me=u; following.clear();
-}else{
-const u=USERS.find(x=>x.handle===h)||{id:99,name:h.replace('@',''),handle:h,init:'C'};
-me=u;
-}
-$('aName').style.display='none';
-$('authTitle').textContent='Entrar no MeFrita';
-$('authSubmit').textContent='Entrar';
-$('authBtn').textContent='Sair';
-render();
-}
-
-$('authSubmit').onclick=()=>{
-if($('authTitle').textContent.includes('Cadastrar')){
-$('aName').style.display='';
-$('authTitle').textContent='Cadastrar no MeFrita';
-$('authSubmit').textContent='Cadastrar';
-}else doAuth();
-};
-
-$('nPub').onclick=()=>{
-const cap=$('nCap').value.trim(); if(!cap){alert('Escreve alguma coisa');return}
-POSTS.unshift({id:Math.max(...POSTS.map(p=>p.id))+1,u:me.id,img:$('nImg').value.trim(),cap,fire:0,horn:0,t:'agora'});
-$('nCap').value='';$('nImg').value='';$('mpost').classList.remove('on');
-render();
-};
-$('nCancel').onclick=()=>$('mpost').classList.remove('on');
-
-render();
+<div class="modal" id="postModal"><div class="dialog"><h2>🔥 Nova fritada</h2><p class="muted tiny">A estrela é você. Poste uma foto sua e prepare o senso de humor.</p>
+<label class="tiny muted" for="postCaption">Legenda</label><textarea class="field fieldarea" id="postCaption" placeholder="Me fritem, mas caprichem na criatividade…"></textarea>
+<label class="tiny muted" for="postImage">Foto (arquivo ou URL)</label><input class="field" id="postImage" type="file" accept="image/*"><input class="field" id="postUrl" placeholder="Ou cole uma URL de imagem (opcional)">
+<div class="notice">Só publique fotos suas ou com autorização explícita. Nada de dados pessoais, nudez, ameaças ou ataques discriminatórios.</div>
+<div class="row"><button class="btn" id="publishBtn">Publicar fritada</button><button class="btn secondary" data-close="postModal">Cancelar</button></div></div></div>
+<div class="modal" id="authModal"><div class="dialog"><h2 id="authTitle">Entrar no MeFrita</h2><div class="tabs"><button id="loginTab" class="active">Entrar</button><button id="registerTab">Criar conta</button></div>
+<div id="loginFields"><input class="field" id="loginHandle" placeholder="@seuusuario"><p class="muted tiny">Protótipo: escolha um dos perfis de demonstração: @tati, @marina ou @eduardo.</p></div>
+<div id="registerFields" class="hidden"><input class="field" id="registerName" placeholder="Seu nome"><input class="field" id="registerHandle" placeholder="@usuario"><label class="checkline"><input type="checkbox" id="ageCheck"> Confirmo que tenho 18 anos ou mais.</label><label class="checkline"><input type="checkbox" id="termsCheck"> Li e aceito os termos de participação e a política de convivência.</label></div>
+<div class="row"><button class="btn" id="authSubmit">Entrar</button><button class="btn secondary" data-close="authModal">Cancelar</button></div>
+<p class="footer" style="margin-top:14px">Esta versão é uma demonstração: o login e os dados ficam apenas neste navegador. Não use senha real. Ainda não existe autenticação segura nem servidor.</p></div></div>
+<div class="modal" id="termsModal"><div class="dialog"><h2>📜 Termos de convivência</h2><p>O MeFrita é um espaço de humor, autozoeira e críticas bem-humoradas entre adultos que escolhem participar.</p><ul><li>Você só pode publicar fotos suas ou conteúdo que tenha autorização para compartilhar.</li><li>Críticas devem ser brincadeiras; não são permitidos ameaças, perseguição, discurso de ódio, discriminação, doxxing ou incentivo à violência.</li><li>Não publique imagens íntimas, dados pessoais, conteúdo ilegal ou imagens de menores.</li><li>Você pode apagar suas publicações e deixar de seguir pessoas.</li><li>O consentimento para participar não significa aceitar assédio ou ataques fora das regras.</li></ul><p class="muted tiny">Este texto é uma base inicial e precisa de revisão jurídica antes de um lançamento público.</p><button class="btn" data-close="termsModal">Entendi</button></div></div>
+<script>
+const seedUsers=[
+{id:1,name:'Tati',handle:'@tati',bio:'Franja nova, autoestima em manutenção. Pode chegar.',avatar:'T',followers:128},
+{id:2,name:'Marina',handle:'@marina',bio:'A moda passa. A vergonha fica nos comentários. 💅',avatar:'M',followers:342},
+{id:3,name:'Eduardo',handle:'@eduardo',bio:'Vim pela crítica construtiva, fiquei pelo caos.',avatar:'E',followers:89}
+];
+const seedPosts=[
+{id:1,userId:1,caption:'Fiz uma franja por conta própria. De 0 a capacete, qual a nota? 🔥',image:'',fires:234,comments:[{userId:2,text:'A franja chegou antes de você 😂'},{userId:3,text:'Tem personalidade. Isso é inegável.'}],created:Date.now()-7200000},
+{id:2,userId:2,caption:'Look de quem falou “é só uma saidinha” e voltou com três sacolas. Aprovado?',image:'',fires:847,comments:[{userId:1,text:'O look tá mais caro que meu aluguel.'},{userId:3,text:'A confiança carregou a produção.'},{userId:1,text:'O sapato pediu demissão.'}],created:Date.now()-14400000},
+{id:3,userId:3,caption:'Primeira vez postando. Sejam bons (ou não). Meu ângulo favorito é esse aqui 🙃',image:'',fires:56,comments:[{userId:2,text:'O ângulo tá trabalhando em hora extra.'}],created:Date.now()-21600000},
+{id:4,userId:1,caption:'Esse sorriso tá ótimo ou parece foto de crachá? Opinem com carinho (ou não).',image:'',fires:189,comments:[{userId:2,text:'Sorriso de quem sabe a senha do Wi-Fi.'}],created:Date.now()-28800000}
+];
+let users=load('mf_users',seedUsers),posts=load('mf_posts',seedPosts),currentId=Number(localStorage.getItem('mf_current')||3),following=load('mf_following',[1,2]),likes=load('mf_likes',[]),sort='fire',page='home',authMode='login';
+function load(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):structuredClone(f)}catch{return structuredClone(f)}}
+function save(){localStorage.setItem('mf_users',JSON.stringify(users));localStorage.setItem('mf_posts',JSON.stringify(posts));localStorage.setItem('mf_following',JSON.stringify(following));localStorage.setItem('mf_likes',JSON.stringify(likes));localStorage.setItem('mf_current',String(currentId||''))}
+const $=id=>document.getElementById(id),me=()=>users.find(u=>u.id===currentId)||null,byId=id=>users.find(u=>u.id===id)||{name:'Conta',handle:'@conta',avatar:'?'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ago(t){let m=Math.max(1,Math.floor((Date.now()-t)/60000));return m<60?m+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' d'}
+function liked(id){return likes.includes(id)}
+function openModal(id){$(id).classList.add('open')}function closeModal(id){$(id).classList.remove('open')}
+function setPage(p){page=p;['homePage','followingPage','profilePage'].forEach((id,i)=>$(id).classList.toggle('hidden',['home','following','profile'][i]!==p));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+function postCard(p){const u=byId(p.userId),isLiked=liked(p.id);return `<article class="card post"><div class="posthead"><div class="avatar">${esc(u.avatar||u.name[0])}</div><div class="who"><button onclick="viewProfile(${u.id})">${esc(u.name)}</button><div class="muted tiny">${esc(u.handle)} · ${ago(p.created)}</div></div><button class="plain tiny" onclick="reportPost(${p.id})">•••</button></div><div class="posttext">${esc(p.caption)}</div>${p.image?`<img class="postimg" src="${esc(p.image)}" alt="Foto publicada por ${esc(u.name)}" loading="lazy">`:''}<div class="actions"><button class="${isLiked?'liked':''}" onclick="toggleFire(${p.id})">🔥 ${p.fires+(isLiked?1:0)} ${isLiked?'Pegou fogo':''}</button><button onclick="focusComment(${p.id})">📣 ${p.comments.length} Cornetadas</button><button onclick="viewProfile(${u.id})">👤 Perfil</button></div><div class="comments">${p.comments.slice(-3).map(c=>`<div class="comment"><strong>${esc(byId(c.userId).name)}:</strong> ${esc(c.text)}</div>`).join('')}<form class="commentform" onsubmit="addComment(event,${p.id})"><input id="comment-${p.id}" maxlength="240" placeholder="Solta uma cornetada respeitosa…"><button class="btn secondary">Enviar</button></form></div></article>`}
+function render(){const sorted=[...posts].sort((a,b)=>sort==='new'?b.created-a.created:sort==='comments'?b.comments.length-a.comments.length:(b.fires+b.comments.length*2)-(a.fires+a.comments.length*2));$('feed').innerHTML=sorted.map(postCard).join('')||'<div class="card empty">Ainda não tem fritada. Seja a primeira pessoa a botar fogo! 🔥</div>';const fp=posts.filter(p=>following.includes(p.userId)).sort((a,b)=>b.created-a.created);$('followingFeed').innerHTML=fp.map(postCard).join('')||'<div class="card empty">Seu feed tá frio. Siga alguém para ver as fritadas por aqui.</div>';renderProfile();$('trending').innerHTML=[...posts].sort((a,b)=>b.fires-a.fires).slice(0,3).map((p,i)=>`<div class="person"><span class="muted">#${i+1}</span><div class="grow tiny">${esc(p.caption.slice(0,45))}…<br><span class="muted">🔥 ${p.fires}</span></div></div>`).join('');$('suggestions').innerHTML=users.filter(u=>u.id!==currentId&&!following.includes(u.id)).map(u=>`<div class="person"><div class="avatar">${esc(u.avatar)}</div><div class="grow tiny"><b>${esc(u.name)}</b><br><span class="muted">${esc(u.handle)}</span></div><button onclick="toggleFollow(${u.id})">Seguir</button></div>`).join('')||'<p class="muted tiny">Você já segue todo mundo da demo.</p>';const m=me();$('composerAvatar').textContent=m?.avatar||'?';$('authBtn').textContent=m?'Sair':'Entrar';$('newPostBtn').disabled=!m}
+function renderProfile(){const u=me();if(!u){$('profileContent').innerHTML='<div class="card empty">Entre ou crie uma conta para ver seu perfil.<br><button class="btn" onclick="openAuth()">Entrar</button></div>';return}const mine=posts.filter(p=>p.userId===u.id);$('profileContent').innerHTML=`<div class="card profilehead"><div class="profiletop"><div class="avatar big">${esc(u.avatar)}</div><div><h1 style="margin:0">${esc(u.name)}</h1><div class="muted">${esc(u.handle)}</div><p class="muted" style="margin:7px 0 0">${esc(u.bio||'Sem bio ainda.')}</p></div></div><div class="stats"><div class="stat"><b>${mine.length}</b><span>Fritadas</span></div><div class="stat"><b>${mine.reduce((n,p)=>n+p.fires,0)}</b><span>Fogos</span></div><div class="stat"><b>${following.length}</b><span>Anti-amigos</span></div></div><div class="profileactions"><button class="btn" onclick="openPost()">+ Nova fritada</button><button class="btn secondary" onclick="editBio()">Editar bio</button></div></div><h2 style="font-size:18px;margin:14px 0">Minhas fritadas</h2>${mine.sort((a,b)=>b.created-a.created).map(postCard).join('')||'<div class="card empty">Seu perfil ainda não foi fritado. Publique a primeira!</div>'}`}
+function toggleFire(id){if(!me()){openAuth();return}likes=liked(id)?likes.filter(x=>x!==id):[...likes,id];save();render()}
+function addComment(e,id){e.preventDefault();if(!me()){openAuth();return}const input=$('comment-'+id),txt=input.value.trim();if(!txt)return;const p=posts.find(x=>x.id===id);p.comments.push({userId:currentId,text:txt});save();render()}
+function focusComment(id){const el=$('comment-'+id);if(el)el.focus()}
+function toggleFollow(id){if(!me()){openAuth();return}following=following.includes(id)?following.filter(x=>x!==id):[...following,id];save();render()}
+function viewProfile(id){if(id===currentId){setPage('profile');return}const u=byId(id),mine=posts.filter(p=>p.userId===id);$('profileContent').innerHTML=`<div class="card profilehead"><div class="profiletop"><div class="avatar big">${esc(u.avatar)}</div><div><h1 style="margin:0">${esc(u.name)}</h1><div class="muted">${esc(u.handle)}</div><p class="muted">${esc(u.bio||'')}</p></div></div><div class="profileactions"><button class="btn" onclick="toggleFollow(${id})">${following.includes(id)?'Deixar de seguir':'Seguir'}</button></div></div><h2 style="font-size:18px;margin:14px 0">Fritadas de ${esc(u.name)}</h2>${mine.map(postCard).join('')||'<div class="card empty">Ainda sem publicações.</div>'}`;setPage('profile')}
+function reportPost(id){alert('Obrigado pelo aviso. Na versão de demonstração, a denúncia não é enviada a uma equipe.')}
+function openPost(){if(!me()){openAuth();return}openModal('postModal')}
+function openAuth(){authMode='login';$('loginTab').classList.add('active');$('registerTab').classList.remove('active');$('loginFields').classList.remove('hidden');$('registerFields').classList.add('hidden');$('authTitle').textContent='Entrar no MeFrita';$('authSubmit').textContent='Entrar';openModal('authModal')}
+function registerMode(){authMode='register';$('loginTab').classList.remove('active');$('registerTab').classList.add('active');$('loginFields').classList.add('hidden');$('registerFields').classList.remove('hidden');$('authTitle').textContent='Criar conta';$('authSubmit').textContent='Criar minha conta'}
+function auth(){if(authMode==='login'){const h=$('loginHandle').value.trim().toLowerCase();const u=users.find(x=>x.handle.toLowerCase()=== (h.startsWith('@')?h:'@'+h));if(!u){alert('Perfil não encontrado. Na demo, use @tati, @marina ou @eduardo.');return}currentId=u.id}else{const name=$('registerName').value.trim(),handle=$('registerHandle').value.trim().toLowerCase(),h=handle.startsWith('@')?handle:'@'+handle;if(!name||h.length<3||!/^@[a-z0-9_]+$/.test(h)){alert('Informe nome e @usuário válido (letras, números e _).');return}if(users.some(u=>u.handle.toLowerCase()===h)){alert('Esse @usuário já existe.');return}if(!$('ageCheck').checked||!$('termsCheck').checked){alert('Confirme que tem 18 anos ou mais e aceite os termos.');return}const id=Math.max(0,...users.map(u=>u.id))+1;users.push({id,name,handle:h,bio:'Cheguei para a fritada.',avatar:name[0].toUpperCase(),followers:0});currentId=id}save();closeModal('authModal');setPage('profile')}
+function editBio(){const u=me(),bio=prompt('Sua bio:',u.bio||'');if(bio!==null){u.bio=bio.slice(0,160);save();render()}}
+$('publishBtn').onclick=()=>{const m=me(),caption=$('postCaption').value.trim(),file=$('postImage').files[0],url=$('postUrl').value.trim();if(!caption&&!file&&!url){alert('Escreva uma legenda ou escolha uma foto.');return}const add=image=>{posts.unshift({id:Math.max(0,...posts.map(p=>p.id))+1,userId:m.id,caption,image,fires:0,comments:[],created:Date.now()});save();$('postCaption').value='';$('postImage').value='';$('postUrl').value='';closeModal('postModal');setPage('home')};if(file){if(file.size>3*1024*1024){alert('Para esta demo, escolha uma imagem de até 3 MB.');return}const reader=new FileReader();reader.onload=()=>add(reader.result);reader.readAsDataURL(file)}else add(url)};
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{sort=b.dataset.sort;document.querySelectorAll('[data-sort]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+$('newPostBtn').onclick=openPost;$('composerOpen').onclick=openPost;$('authBtn').onclick=()=>{if(me()){currentId=null;save();render();setPage('home')}else openAuth()};$('loginTab').onclick=()=>{authMode='login';$('loginTab').classList.add('active');$('registerTab').classList.remove('active');$('loginFields').classList.remove('hidden');$('registerFields').classList.add('hidden');$('authTitle').textContent='Entrar no MeFrita';$('authSubmit').textContent='Entrar'};$('registerTab').onclick=registerMode;$('authSubmit').onclick=auth;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));$('termsModal').addEventListener('click',e=>{if(e.target===$('termsModal'))closeModal('termsModal')});
+render();setPage('home');
 </script>
-</body>
-</html>
+</body></html>
